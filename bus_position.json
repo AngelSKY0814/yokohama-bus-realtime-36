@@ -1,5 +1,114 @@
 {
-  "updated": "2026-11-28 18:29:46",
-  "count": 0,
-  "buses": []
+  "updated": "2026-11-28 23:57:29",
+  "count": 12,
+  "buses": [
+    {
+      "id": "1817",
+      "latitude": 35.485291000000004,
+      "longitude": 139.6270295,
+      "route": "36系統",
+      "destination": "西菅田団地経由 緑車庫前行",
+      "courseId": "0001600237",
+      "direction": "up"
+    },
+    {
+      "id": "1947",
+      "latitude": 35.499438,
+      "longitude": 139.5987905,
+      "route": "36系統",
+      "destination": "西菅田団地経由 緑車庫前行",
+      "courseId": "0001600237",
+      "direction": "up"
+    },
+    {
+      "id": "1306",
+      "latitude": 35.509285500000004,
+      "longitude": 139.567686,
+      "route": "36系統",
+      "destination": "菅田町経由 緑車庫前行",
+      "courseId": "0001600557",
+      "direction": "up"
+    },
+    {
+      "id": "1805",
+      "latitude": 35.470527000000004,
+      "longitude": 139.624458,
+      "route": "82系統",
+      "destination": "片倉町駅前経由 八反橋行",
+      "courseId": "0001600577",
+      "direction": "up"
+    },
+    {
+      "id": "1893",
+      "latitude": 35.4900555,
+      "longitude": 139.607481,
+      "route": "82系統",
+      "destination": "片倉町駅前経由 八反橋行",
+      "courseId": "0001600577",
+      "direction": "up"
+    },
+    {
+      "id": "3510",
+      "latitude": 35.4899855,
+      "longitude": 139.6074285,
+      "route": "82系統",
+      "destination": "片倉町駅前経由 横浜駅西口行",
+      "courseId": "0001600012",
+      "direction": "yokohama"
+    },
+    {
+      "id": "1708",
+      "latitude": 35.504073000000005,
+      "longitude": 139.5696285,
+      "route": "36系統",
+      "destination": "菅田町経由 横浜駅西口行",
+      "courseId": "0001600563",
+      "direction": "yokohama"
+    },
+    {
+      "id": "1340",
+      "latitude": 35.4868635,
+      "longitude": 139.6211155,
+      "route": "36系統",
+      "destination": "菅田町経由 横浜駅西口行",
+      "courseId": "0001600563",
+      "direction": "yokohama"
+    },
+    {
+      "id": "1907",
+      "latitude": 35.5002035,
+      "longitude": 139.593303,
+      "route": "36系統",
+      "destination": "西菅田団地経由 横浜駅西口行",
+      "courseId": "0001600224",
+      "direction": "yokohama"
+    },
+    {
+      "id": "3470",
+      "latitude": 35.4688995,
+      "longitude": 139.620306,
+      "route": "36系統",
+      "destination": "西菅田団地経由 横浜駅西口行",
+      "courseId": "0001600224",
+      "direction": "yokohama"
+    },
+    {
+      "id": "2675",
+      "latitude": 35.498777000000004,
+      "longitude": 139.55013200000002,
+      "route": "12系統",
+      "destination": "白山高校行",
+      "courseId": "0001600500",
+      "direction": "up"
+    },
+    {
+      "id": "1937",
+      "latitude": 35.4787305,
+      "longitude": 139.6312395,
+      "route": "88系統",
+      "destination": "東神奈川駅西口経由 市民病院行",
+      "courseId": "0001601375",
+      "direction": "cityhospital"
+    }
+  ]
 }
