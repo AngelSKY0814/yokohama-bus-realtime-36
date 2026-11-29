@@ -1,5 +1,213 @@
 {
-  "updated": "2026-11-29 16:13:18",
-  "count": 0,
-  "buses": []
+  "updated": "2026-11-29 22:44:08",
+  "count": 23,
+  "buses": [
+    {
+      "id": "3472",
+      "latitude": 35.486765500000004,
+      "longitude": 139.6173335,
+      "route": "36系統",
+      "destination": "西菅田団地経由 緑車庫前行",
+      "courseId": "0001600626",
+      "direction": "up"
+    },
+    {
+      "id": "1668",
+      "latitude": 35.497673000000006,
+      "longitude": 139.60142,
+      "route": "36系統",
+      "destination": "菅田町経由 緑車庫前行",
+      "courseId": "0001600557",
+      "direction": "up"
+    },
+    {
+      "id": "1835",
+      "latitude": 35.4798335,
+      "longitude": 139.6318775,
+      "route": "36系統",
+      "destination": "菅田町経由 緑車庫前行",
+      "courseId": "0001600486",
+      "direction": "up"
+    },
+    {
+      "id": "3469",
+      "latitude": 35.500716,
+      "longitude": 139.583797,
+      "route": "36系統",
+      "destination": "菅田町経由 緑車庫前行",
+      "courseId": "0001600486",
+      "direction": "up"
+    },
+    {
+      "id": "1905",
+      "latitude": 35.506279,
+      "longitude": 139.568107,
+      "route": "36系統",
+      "destination": "菅田町経由 緑車庫前行",
+      "courseId": "0001600486",
+      "direction": "up"
+    },
+    {
+      "id": "1995",
+      "latitude": 35.5016125,
+      "longitude": 139.575342,
+      "route": "12系統",
+      "destination": "緑車庫前経由 西菅田団地行",
+      "courseId": "0001601079",
+      "direction": "nishisugeta"
+    },
+    {
+      "id": "1866",
+      "latitude": 35.509907,
+      "longitude": 139.5652675,
+      "route": "12系統",
+      "destination": "西菅田団地行",
+      "courseId": "0001600429",
+      "direction": "nishisugeta"
+    },
+    {
+      "id": "1944",
+      "latitude": 35.476842,
+      "longitude": 139.6311455,
+      "route": "82系統",
+      "destination": "片倉町駅前経由 八反橋行",
+      "courseId": "0001600577",
+      "direction": "up"
+    },
+    {
+      "id": "1867",
+      "latitude": 35.486843,
+      "longitude": 139.6209705,
+      "route": "82系統",
+      "destination": "片倉町駅前経由 八反橋行",
+      "courseId": "0001600577",
+      "direction": "up"
+    },
+    {
+      "id": "3557",
+      "latitude": 35.494721,
+      "longitude": 139.6062865,
+      "route": "82系統",
+      "destination": "片倉町駅前経由 横浜駅西口行",
+      "courseId": "0001600012",
+      "direction": "yokohama"
+    },
+    {
+      "id": "1908",
+      "latitude": 35.481931,
+      "longitude": 139.630553,
+      "route": "82系統",
+      "destination": "片倉町駅前経由 横浜駅西口行",
+      "courseId": "0001600012",
+      "direction": "yokohama"
+    },
+    {
+      "id": "1893",
+      "latitude": 35.501352,
+      "longitude": 139.58086550000002,
+      "route": "36系統",
+      "destination": "片倉町駅前経由 横浜駅西口行",
+      "courseId": "0001601355",
+      "direction": "yokohama"
+    },
+    {
+      "id": "1824",
+      "latitude": 35.5008285,
+      "longitude": 139.583503,
+      "route": "326系統急行",
+      "destination": "西菅田団地経由 横浜駅西口行",
+      "courseId": "0001600340",
+      "direction": "yokohama"
+    },
+    {
+      "id": "1818",
+      "latitude": 35.4805525,
+      "longitude": 139.6313925,
+      "route": "326系統急行",
+      "destination": "西菅田団地経由 横浜駅西口行",
+      "courseId": "0001600340",
+      "direction": "yokohama"
+    },
+    {
+      "id": "1968",
+      "latitude": 35.503446,
+      "longitude": 139.5727205,
+      "route": "36系統",
+      "destination": "西菅田団地経由 横浜駅西口行",
+      "courseId": "0001600224",
+      "direction": "yokohama"
+    },
+    {
+      "id": "1817",
+      "latitude": 35.486540000000005,
+      "longitude": 139.625115,
+      "route": "36系統",
+      "destination": "西菅田団地経由 横浜駅西口行",
+      "courseId": "0001600224",
+      "direction": "yokohama"
+    },
+    {
+      "id": "1339",
+      "latitude": 35.4990695,
+      "longitude": 139.59977099999998,
+      "route": "36系統",
+      "destination": "西菅田団地経由 東神奈川駅西口行",
+      "courseId": "0001600016",
+      "direction": "higashikanagawa"
+    },
+    {
+      "id": "1664",
+      "latitude": 35.4907085,
+      "longitude": 139.60708549999998,
+      "route": "36系統",
+      "destination": "西菅田団地経由 東神奈川駅西口行",
+      "courseId": "0001600016",
+      "direction": "higashikanagawa"
+    },
+    {
+      "id": "3509",
+      "latitude": 35.487828,
+      "longitude": 139.61057,
+      "route": "36系統",
+      "destination": "西菅田団地経由 東神奈川駅西口行",
+      "courseId": "0001600016",
+      "direction": "higashikanagawa"
+    },
+    {
+      "id": "1331",
+      "latitude": 35.5002035,
+      "longitude": 139.593303,
+      "route": "295系統",
+      "destination": "新横浜駅前行",
+      "courseId": "0001601391",
+      "direction": "shinyokohama"
+    },
+    {
+      "id": "2675",
+      "latitude": 35.509285500000004,
+      "longitude": 139.567686,
+      "route": "12系統",
+      "destination": "白山高校行",
+      "courseId": "0001600500",
+      "direction": "up"
+    },
+    {
+      "id": "3425",
+      "latitude": 35.498777000000004,
+      "longitude": 139.55013200000002,
+      "route": "12系統",
+      "destination": "白山高校行",
+      "courseId": "0001600500",
+      "direction": "up"
+    },
+    {
+      "id": "3546",
+      "latitude": 35.486540000000005,
+      "longitude": 139.625115,
+      "route": "82系統",
+      "destination": "六角橋経由 東神奈川駅西口行",
+      "courseId": "0001600545",
+      "direction": "higasshikanagawa"
+    }
+  ]
 }
