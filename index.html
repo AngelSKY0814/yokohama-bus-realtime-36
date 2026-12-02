@@ -604,11 +604,12 @@ function shouldDisplayBus(bus, projected){
 
     // 菅田町経由・緑車庫前行：
     // ひまわり団地前を出発した後、菅田町に到着するまで表示
-    if(destination.includes("緑車庫前")){
-      const afterSunflower =
-        hasDepartedStop(projected,"ひまわり団地前");
-      return afterSunflower===true &&
-             inSugataSunflowerSection===true;
+   if(destination.includes("緑車庫前")){
+  const afterSunflower =
+    hasDepartedStop(projected,"ひまわり団地前");
+
+  // ひまわり団地前を出発した後だけ表示
+  return afterSunflower === true;
     }
 
     // 菅田町経由・横浜駅西口／東神奈川駅西口／片倉町駅前行：
