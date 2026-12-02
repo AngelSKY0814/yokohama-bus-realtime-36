@@ -595,21 +595,31 @@ function shouldDisplayBus(bus, projected){
   }
 
   // 36系統・菅田町経由
+  // route_stops.json の実際の停留所順には
+  // 「西菅田団地入口①／②」が含まれていないため、
+  // 実データに存在する「菅田町～ひまわり団地前」で区間を判定する。
   if(isRoute("36") && destination.includes("菅田町")){
+    const inSugataSunflowerSection =
+      isBetweenStops(projected,"菅田町","ひまわり団地前");
+
+    // 菅田町経由・緑車庫前行：
+    // ひまわり団地前を出発した後、菅田町に到着するまで表示
     if(destination.includes("緑車庫前")){
-      const afterSunflower=hasDepartedStop(projected,"ひまわり団地前");
-      const inSection=isBetweenStops(projected,"西菅田団地入口①","菅田町");
-      if(afterSunflower===false || inSection===false) return false;
-      return true;
+      const afterSunflower =
+        hasDepartedStop(projected,"ひまわり団地前");
+      return afterSunflower===true &&
+             inSugataSunflowerSection===true;
     }
 
+    // 菅田町経由・横浜駅西口／東神奈川駅西口／片倉町駅前行：
+    // 菅田町を出発した後、ひまわり団地前に到着するまで表示
     if(destination.includes("横浜駅西口") ||
        destination.includes("東神奈川駅西口") ||
        destination.includes("片倉町駅前")){
-      const afterSugata=hasDepartedStop(projected,"菅田町");
-      const inSection=isBetweenStops(projected,"西菅田団地入口②","ひまわり団地前");
-      if(afterSugata===false || inSection===false) return false;
-      return true;
+      const afterSugata =
+        hasDepartedStop(projected,"菅田町");
+      return afterSugata===true &&
+             inSugataSunflowerSection===true;
     }
   }
 
