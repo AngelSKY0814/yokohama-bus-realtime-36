@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>横浜市営バス バスロケ36系統</title>
+<title>横浜市営バス バスロケ36系統・表示条件追加版</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#f5f5f5;font-family:"Yu Gothic","Meiryo",sans-serif;position:relative;min-height:2800px;overflow:auto}
@@ -81,7 +81,7 @@ body{background:#f5f5f5;font-family:"Yu Gothic","Meiryo",sans-serif;position:rel
 <div class="line"></div>
 <div class="info-panel">
   <div class="info-title">🚌 36系統</div>
-  <div class="info-label">82系統、神大寺入口方面は未対応</div>
+  <div class="info-label">系統・行先ごとの表示条件を適用</div>
   <div class="info-label"></div>
   <div class="info-value"><span id="busCount">取得中...</span> 台</div>
   <div class="info-label">最終更新</div>
@@ -479,11 +479,14 @@ function routeDistanceToTop(projected){
   return Math.max(low,Math.min(high,raw));
 }
 
-function getAccurateBusTop(bus){
+function getBusProjection(bus){
   const route=routeStopsData[String(bus.courseId)];
   if(!route) return null;
+  return projectBus(bus,route);
+}
 
-  const projected=projectBus(bus,route);
+function getAccurateBusTop(bus){
+  const projected=getBusProjection(bus);
   if(!projected) return null;
 
   /*
@@ -492,6 +495,126 @@ function getAccurateBusTop(bus){
     これで実際のバスを突然消すことを防ぐ。
   */
   return routeDistanceToTop(projected);
+}
+
+/* ---------------------------------------
+   追加版：系統・行先ごとの表示条件
+   「出発した」は停留所位置を約15m通過した状態として判定。
+---------------------------------------- */
+const DEPARTED_MARGIN_METERS = 15;
+
+function normalizeStopName(name){
+  return String(name || "")
+    .replace(/１/g,"1").replace(/２/g,"2")
+    .replace(/①/g,"1").replace(/②/g,"2")
+    .replace(/　/g,"").replace(/ /g,"");
+}
+
+function getStopDistances(projected, targetName){
+  if(!projected || !Array.isArray(projected.stops)) return [];
+  const target=normalizeStopName(targetName);
+  return projected.stops
+    .filter(stop=>normalizeStopName(stop.name)===target)
+    .map(stop=>stop.cumulativeDistance);
+}
+
+function hasDepartedStop(projected, stopName){
+  const distances=getStopDistances(projected,stopName);
+  if(distances.length===0) return null;
+  // 同じ停留所名が複数ある場合は、現在位置に最も近いものを基準にする。
+  const boundary=distances.reduce((best,value)=>
+    Math.abs(value-projected.routeDistance)<Math.abs(best-projected.routeDistance)?value:best
+  );
+  return projected.routeDistance > boundary + DEPARTED_MARGIN_METERS;
+}
+
+function isBetweenStops(projected, stopA, stopB){
+  const a=getStopDistances(projected,stopA);
+  const b=getStopDistances(projected,stopB);
+  if(a.length===0 || b.length===0) return null;
+  let best=null;
+  for(const av of a){
+    for(const bv of b){
+      const low=Math.min(av,bv), high=Math.max(av,bv);
+      const distanceToRange=projected.routeDistance<low ? low-projected.routeDistance :
+        projected.routeDistance>high ? projected.routeDistance-high : 0;
+      if(best===null || distanceToRange<best.distanceToRange){
+        best={low,high,distanceToRange};
+      }
+    }
+  }
+  return projected.routeDistance>=best.low && projected.routeDistance<=best.high;
+}
+
+function shouldDisplayBus(bus, projected){
+  if(!projected) return true;
+  const routeName=String(bus.route || "");
+  const destination=String(bus.destination || "");
+  const isRoute=(number)=>routeName.includes(number+"系統");
+
+  // 82系統
+  if(isRoute("82")){
+    if(destination.includes("神大寺入口")){
+      const departed=hasDepartedStop(projected,"日枝橋");
+      if(departed===true) return false;
+    }
+    if(destination.includes("八反橋")){
+      const departed=hasDepartedStop(projected,"菅田町入口");
+      if(departed===true) return false;
+    }
+    // 横浜駅西口行・東神奈川駅西口行は日枝橋通過後も表示
+    return true;
+  }
+
+  // 295系統
+  if(isRoute("295")){
+    if(destination.includes("新横浜駅前")){
+      const departed=hasDepartedStop(projected,"ケアプラザ入口");
+      if(departed===true) return false;
+    }
+    if(destination.includes("西菅田団地")){
+      const departed=hasDepartedStop(projected,"ケアプラザ入口");
+      if(departed===false) return false;
+    }
+    return true;
+  }
+
+  // 88系統
+  if(isRoute("88")){
+    if(destination.includes("神大寺入口")){
+      const afterStart=hasDepartedStop(projected,"東神奈川駅西口");
+      const afterEnd=hasDepartedStop(projected,"日枝橋");
+      if(afterStart===false || afterEnd===true) return false;
+    }
+    if(destination.includes("市民病院")){
+      const afterStart=hasDepartedStop(projected,"日枝橋");
+      const afterEnd=hasDepartedStop(projected,"東神奈川駅西口");
+      if(afterStart===false || afterEnd===true) return false;
+    }
+    return true;
+  }
+
+  // 36系統・菅田町経由
+  if(isRoute("36") && destination.includes("菅田町")){
+    if(destination.includes("緑車庫前")){
+      const afterSunflower=hasDepartedStop(projected,"ひまわり団地前");
+      const inSection=isBetweenStops(projected,"西菅田団地入口①","菅田町");
+      if(afterSunflower===false || inSection===false) return false;
+      return true;
+    }
+
+    if(destination.includes("横浜駅西口") ||
+       destination.includes("東神奈川駅西口") ||
+       destination.includes("片倉町駅前")){
+      const afterSugata=hasDepartedStop(projected,"菅田町");
+      const inSection=isBetweenStops(projected,"西菅田団地入口②","ひまわり団地前");
+      if(afterSugata===false || inSection===false) return false;
+      return true;
+    }
+  }
+
+  // 上記以外の便は、従来どおり表示する。
+  return true;
 }
 
 /* ---------------------------------------
@@ -527,9 +650,10 @@ function updateBusPosition(bus){
 
   if(!element) element=createBus(bus);
 
-  const top=getAccurateBusTop(bus);
+  const projected=getBusProjection(bus);
+  const top=projected ? routeDistanceToTop(projected) : null;
 
-  if(top===null){
+  if(top===null || !shouldDisplayBus(bus,projected)){
     element.style.display="none";
     delete busPositionData[id];
     return;
