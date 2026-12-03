@@ -596,63 +596,23 @@ function shouldDisplayBus(bus, projected){
 
   // 36系統・菅田町経由
   if(isRoute("36") && destination.includes("菅田町")){
-    if(destination.includes("緑車庫前")){
-      const afterSunflower=hasDepartedStop(projected,"ひまわり団地前");
-      // ひまわり団地前を出発した後は、表示位置を専用計算する
-      return afterSunflower === true;
-    }
+    // 緑車庫前行は横浜駅西口～ひまわり団地前も通常表示する。
+    // 表示位置の切り替えは updateBusPosition() 側で行う。
+    if(destination.includes("緑車庫前")) return true;
 
+    // 横浜駅西口／東神奈川駅西口／片倉町駅前行の条件は従来どおり。
+    const inSugataSunflowerSection =
+      isBetweenStops(projected,"菅田町","ひまわり団地前");
     if(destination.includes("横浜駅西口") ||
        destination.includes("東神奈川駅西口") ||
        destination.includes("片倉町駅前")){
-      const afterSugata=hasDepartedStop(projected,"菅田町");
-      const inSection=isBetweenStops(projected,"西菅田団地入口②","ひまわり団地前");
-      if(afterSugata===false || inSection===false) return false;
-      return true;
+      const afterSugata = hasDepartedStop(projected,"菅田町");
+      return afterSugata===true && inSugataSunflowerSection===true;
     }
   }
 
   // 上記以外の便は、従来どおり表示する。
   return true;
-}
-
-/* ---------------------------------------
-   36系統・菅田町経由・緑車庫前行の表示位置
-   ひまわり団地前を出発したら、HTML上の
-   「西菅田団地入口①～菅田町」の区間に表示する
----------------------------------------- */
-function getSugataGreenGarageTop(projected){
-  if(!projected || !Array.isArray(projected.stops)) return null;
-
-  const stops=projected.stops;
-  const himawari=stops.find(stop=>
-    normalizeStopName(stop.name)===normalizeStopName("ひまわり団地前")
-  );
-  const sugata=stops.find(stop=>
-    normalizeStopName(stop.name)===normalizeStopName("菅田町")
-  );
-
-  if(!himawari || !sugata) return null;
-
-  // ひまわり団地前を出発するまでは、この特別表示を使わない
-  if(hasDepartedStop(projected,"ひまわり団地前") !== true) return null;
-
-  // 菅田町を通過した後は、通常の路線位置計算へ戻す。
-  // これにより菅田町(1500px)で表示が止まり続けるのを防ぐ。
-  if(projected.routeDistance > sugata.cumulativeDistance + DEPARTED_MARGIN_METERS){
-    return routeDistanceToTop(projected);
-  }
-
-  const totalDistance=sugata.cumulativeDistance-himawari.cumulativeDistance;
-  if(!Number.isFinite(totalDistance) || totalDistance<=0) return null;
-
-  let progress=(projected.routeDistance-himawari.cumulativeDistance)/totalDistance;
-  progress=Math.max(0,Math.min(1,progress));
-
-  // ひまわり団地前を出発後、菅田町まではHTML上の区間に表示
-  const startTop=1700; // 西菅田団地入口①
-  const endTop=1500;   // 菅田町
-  return startTop+(endTop-startTop)*progress;
 }
 
 /* ---------------------------------------
@@ -689,30 +649,25 @@ function updateBusPosition(bus){
   if(!element) element=createBus(bus);
 
   const projected=getBusProjection(bus);
+  let top=projected ? routeDistanceToTop(projected) : null;
 
-  if(!projected || !shouldDisplayBus(bus,projected)){
-    element.style.display="none";
-    delete busPositionData[id];
-    return;
+  // 36系統・菅田町経由・緑車庫前行：
+  // ひまわり団地前を出発したら菅田町手前(1600px)へ移動し、
+  // 菅田町を通過したら通常のGPS位置に戻す。
+  const isSugataGreenGarage =
+    String(bus.route || "").includes("36系統") &&
+    String(bus.destination || "").includes("菅田町") &&
+    String(bus.destination || "").includes("緑車庫前");
+
+  if(projected && isSugataGreenGarage){
+    const afterSunflower = hasDepartedStop(projected,"ひまわり団地前");
+    const afterSugata = hasDepartedStop(projected,"菅田町");
+    if(afterSunflower===true && afterSugata!==true){
+      top=1600;
+    }
   }
 
-  const destination=String(bus.destination || "");
-  const routeName=String(bus.route || "");
-  let top;
-
-  // 36系統・菅田町経由・緑車庫前行だけ専用位置に表示
-  if(
-    routeName.includes("36系統") &&
-    destination.includes("菅田町") &&
-    destination.includes("緑車庫前")
-  ){
-    top=getSugataGreenGarageTop(projected);
-  }else{
-    // それ以外の便は従来のGPS投影位置を使用
-    top=routeDistanceToTop(projected);
-  }
-
-  if(top===null || !Number.isFinite(top)){
+  if(top===null || !shouldDisplayBus(bus,projected)){
     element.style.display="none";
     delete busPositionData[id];
     return;
