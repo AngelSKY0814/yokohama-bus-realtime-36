@@ -634,8 +634,14 @@ function getSugataGreenGarageTop(projected){
 
   if(!himawari || !sugata) return null;
 
-  // 停留所を出発するまでは表示しない
+  // ひまわり団地前を出発するまでは、この特別表示を使わない
   if(hasDepartedStop(projected,"ひまわり団地前") !== true) return null;
+
+  // 菅田町を通過した後は、通常の路線位置計算へ戻す。
+  // これにより菅田町(1500px)で表示が止まり続けるのを防ぐ。
+  if(projected.routeDistance > sugata.cumulativeDistance + DEPARTED_MARGIN_METERS){
+    return routeDistanceToTop(projected);
+  }
 
   const totalDistance=sugata.cumulativeDistance-himawari.cumulativeDistance;
   if(!Number.isFinite(totalDistance) || totalDistance<=0) return null;
@@ -643,9 +649,9 @@ function getSugataGreenGarageTop(projected){
   let progress=(projected.routeDistance-himawari.cumulativeDistance)/totalDistance;
   progress=Math.max(0,Math.min(1,progress));
 
-  // HTML上の位置：西菅田団地入口① 1700px ～ 菅田町 1500px
-  const startTop=1700;
-  const endTop=1500;
+  // ひまわり団地前を出発後、菅田町まではHTML上の区間に表示
+  const startTop=1700; // 西菅田団地入口①
+  const endTop=1500;   // 菅田町
   return startTop+(endTop-startTop)*progress;
 }
 
