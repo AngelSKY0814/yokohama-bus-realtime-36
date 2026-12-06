@@ -591,11 +591,13 @@ function is36SugataRoute(bus){
   const route=routeStopsData[String(bus.courseId)];
   if(!route || !Array.isArray(route.stops)) return false;
 
-  const names=route.stops.map(stop=>normalizeStopName(stop.name));
+  const names=route.stops.map(stop=>
+    normalizeStopName(stop.name)
+  );
 
+  // 菅田町とひまわり団地前の両方がある便を対象にする
   return names.includes(normalizeStopName("菅田町")) &&
-         names.includes(normalizeStopName("ひまわり団地前")) &&
-         names.some(name=>name.includes(normalizeStopName("西菅田団地")));
+         names.includes(normalizeStopName("ひまわり団地前"));
 }
 
 function getStopDistances(projected, targetName){
@@ -740,18 +742,81 @@ function updateBusPosition(bus){
   const projected=getBusProjection(bus);
   let top=projected ? routeDistanceToTop(projected) : null;
 
-  // 36系統・菅田町経由・緑車庫前行：
-  // ひまわり団地前を出発したら菅田町手前(1600px)へ移動し、
-  // 菅田町を通過したら通常のGPS位置に戻す。
-  const isSugataGreenGarage =
-    is36SugataRoute(bus) &&
-    String(bus.destination || "").includes("緑車庫前");
+   // 36系統・菅田町経由の特別表示
+  const isSugata =
+    is36SugataRoute(bus);
 
-  if(projected && isSugataGreenGarage){
-    const afterSunflower = hasDepartedStop(projected,"ひまわり団地前");
-    const afterSugata = hasDepartedStop(projected,"菅田町");
-    if(afterSunflower===true && afterSugata!==true){
-      top=1600;
+  const destination =
+    String(bus.destination || "");
+
+  if(projected && isSugata){
+
+    // ---------------------------------
+    // 緑車庫前行
+    // ひまわり団地前を出発したら
+    // 西菅田団地入口①～菅田町の位置に表示
+    // ---------------------------------
+    if(destination.includes("緑車庫前")){
+
+      const afterSunflower =
+        hasDepartedStop(projected,"ひまわり団地前");
+
+      const afterSugata =
+        hasDepartedStop(projected,"菅田町");
+
+      if(afterSunflower===true && afterSugata!==true){
+        top=1600;
+      }
+    }
+
+    // ---------------------------------
+    // 横浜駅西口・東神奈川駅西口・片倉町駅前行
+    // 菅田町～ひまわり団地前のGPS位置を
+    // 西菅田団地入口②～ひまわり団地前に対応させる
+    // ---------------------------------
+    if(
+      destination.includes("横浜駅西口") ||
+      destination.includes("東神奈川駅西口") ||
+      destination.includes("片倉町駅前")
+    ){
+
+      const sugataDistances =
+        getStopDistances(projected,"菅田町");
+
+      const sunflowerDistances =
+        getStopDistances(projected,"ひまわり団地前");
+
+      if(
+        sugataDistances.length>0 &&
+        sunflowerDistances.length>0
+      ){
+
+        const start=sugataDistances[0];
+        const end=sunflowerDistances[0];
+
+        const current=projected.routeDistance;
+
+        const afterSugata =
+          hasDepartedStop(projected,"菅田町");
+
+        const between =
+          isBetweenStops(
+            projected,
+            "菅田町",
+            "ひまわり団地前"
+          );
+
+        if(afterSugata===true && between===true){
+
+          const ratio=
+            (current-start)/(end-start);
+
+          // 2100px：西菅田団地入口②
+          // 2300px：ひまわり団地前
+          top=2100+(2300-2100)*ratio;
+
+        }
+      }
     }
   }
 
