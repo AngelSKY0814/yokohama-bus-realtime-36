@@ -140,9 +140,7 @@ const stationNames=[
 ];
 
 const displayTop={
-  <a href="https://navi.hamabus.city.yokohama.lg.jp/koutuu/pc/diagram/BusCourseSearch?busstopId=00091291"
-   target="_blank"
-   rel="noopener noreferrer">緑車庫前</a>:100,
+  "緑車庫前":100,
   "白山一丁目":300,
   "鴨居橋":500,
   "鴨居駅前":700,
@@ -185,7 +183,77 @@ const displayTop={
   "横浜駅西口":8100
 
 };
+/* ---------------------------------------
+   バス停ごとの時刻表リンク
+---------------------------------------- */
+const stationLinks = {
+  "緑車庫前": "00091291",
+  "白山一丁目": "00090892",
+  "鴨居橋":"00090207",
+  "鴨居駅前":"00090208",
+  "東通":"00090924",
+  "南通":"00091109",
+  "原通":"00090880",
+  "菅田町":"00090550",
+  "西菅田団地入口①":"00090810",
+  "西菅田団地":"00090822",
+  "西菅田団地入口②":"00090810",
+  "ひまわり団地前":"00090908",
+  "小川橋",
+  "道路碑前",
+  "中村",
+  "長導寺前",
+  "猿渡",
+  "神明社入口",
+  "熊の堂",
+  "菅田町入口",
+  "ケアプラザ入口",
+  "片倉下町",
+  "下耕地",
+  "片倉町駅前",
+  "片倉町",
+  "日枝橋",
+  "神奈川土木事務所前",
+  "神大寺",
+  "六角橋西町",
+  "神奈川大学入口",
+  "六角橋",
+  "西神奈川２丁目",
+  "東白楽",
+  "神奈川公会堂入口",
+  "東神奈川駅西口",
+  "二ツ谷町",
+  "反町",
+  "青木橋",
+  "鶴屋町２丁目",
+  "鶴屋町３丁目↓",
+  "横浜駅西口"
+};
+/* ---------------------------------------
+   バス停名にリンクを設定
+---------------------------------------- */
+function createStationLink(stationName) {
 
+  const link = document.createElement("a");
+
+  const busstopId = stationLinks[stationName];
+
+  if (!busstopId) {
+    link.textContent = stationName;
+    return link;
+  }
+
+  link.href =
+    "https://navi.hamabus.city.yokohama.lg.jp/koutuu/pc/diagram/BusCourseSearch?busstopId="
+    + busstopId;
+
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = stationName;
+
+  return link;
+}
+  
 for(const name of stationNames){
   const s=document.createElement("div");
   s.className="station"; s.style.top=displayTop[name]+"px";
