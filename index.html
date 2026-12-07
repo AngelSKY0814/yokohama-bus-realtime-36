@@ -691,14 +691,12 @@ function shouldDisplayBus(bus, projected){
     // 表示位置の切り替えは updateBusPosition() 側で行う。
     if(destination.includes("緑車庫前")) return true;
 
-    // 横浜駅西口／東神奈川駅西口／片倉町駅前行の条件は従来どおり。
-    const inSugataSunflowerSection =
-      isBetweenStops(projected,"菅田町","ひまわり団地前");
-    if(destination.includes("横浜駅西口") ||
-       destination.includes("東神奈川駅西口") ||
-       destination.includes("片倉町駅前")){
-      const afterSugata = hasDepartedStop(projected,"菅田町");
-      return afterSugata===true && inSugataSunflowerSection===true;
+     // 36系統・菅田町経由
+  // 表示位置の切り替えは updateBusPosition() で行う。
+  // 菅田町出発前も、ひまわり団地前通過後も表示を継続する。
+  if(isRoute("36") && is36SugataRoute(bus)){
+    return true;
+  }
     }
   }
 
@@ -769,57 +767,7 @@ function updateBusPosition(bus){
       }
     }
 
-    // ---------------------------------
-    // 横浜駅西口・東神奈川駅西口・片倉町駅前行
-    // 菅田町～ひまわり団地前のGPS位置を
-    // 西菅田団地入口②～ひまわり団地前に対応させる
-    // ---------------------------------
-    if(
-      destination.includes("横浜駅西口") ||
-      destination.includes("東神奈川駅西口") ||
-      destination.includes("片倉町駅前")
-    ){
-
-      const sugataDistances =
-        getStopDistances(projected,"菅田町");
-
-      const sunflowerDistances =
-        getStopDistances(projected,"ひまわり団地前");
-
-      if(
-        sugataDistances.length>0 &&
-        sunflowerDistances.length>0
-      ){
-
-        const start=sugataDistances[0];
-        const end=sunflowerDistances[0];
-
-        const current=projected.routeDistance;
-
-        const afterSugata =
-          hasDepartedStop(projected,"菅田町");
-
-        const between =
-          isBetweenStops(
-            projected,
-            "菅田町",
-            "ひまわり団地前"
-          );
-
-        if(afterSugata===true && between===true){
-
-          const ratio=
-            (current-start)/(end-start);
-
-          // 2100px：西菅田団地入口②
-          // 2300px：ひまわり団地前
-          top=2100+(2300-2100)*ratio;
-
-        }
-      }
-    }
-  }
-
+    // 36系統・菅田町経由の特別表示
   if(top===null || !shouldDisplayBus(bus,projected)){
     element.style.display="none";
     delete busPositionData[id];
