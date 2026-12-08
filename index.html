@@ -25,6 +25,13 @@ body{background:#f5f5f5;font-family:"Yu Gothic","Meiryo",sans-serif;position:rel
 .bus-list{max-height:330px;overflow-y:auto;margin-top:10px}.bus-item{border-top:1px solid #ddd;padding:8px 0;font-size:14px}.bus-item strong{color:#0066cc}
 .status{font-size:13px;color:#666;margin-top:5px}
 
+/* 系統ページへの移動ボタン（元の路線図デザインに合わせた白いラベル） */
+.route-link-button{position:absolute;z-index:50;display:inline-block;padding:9px 12px;background:#fff;border:0;color:#333;text-decoration:none;font-size:16px;font-weight:bold;white-space:nowrap;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.route-link-button:hover{filter:brightness(.96)}
+.route-link-button.purple{color:#7030a0}
+.route-link-button.yellow{color:#d6a900}
+.route-link-button.green{color:#78b84a}
+
 /* スマホ向けレイアウト */
 @media (max-width: 700px){
   body{min-height:2800px;overflow-x:hidden;overflow-y:auto;}
@@ -74,12 +81,26 @@ body{background:#f5f5f5;font-family:"Yu Gothic","Meiryo",sans-serif;position:rel
   .bus-list{max-height:75px;margin-top:5px;}
   .bus-item{padding:5px 0;font-size:11px;}
   .status{font-size:10px;}
+  .route-link-button{font-size:12px;padding:7px 8px;max-width:48vw;white-space:normal;}
+  .route-link-button.route12-out{left:4vw!important;top:20px!important;}
+  .route-link-button.route12-back{left:4vw!important;top:75px!important;}
+  .route-link-button.route82-88{left:4vw!important;top:130px!important;}
+  .route-link-button.route82-hattan{left:4vw!important;top:185px!important;}
+  .route-link-button.route295{left:4vw!important;top:240px!important;}
 }
 
 </style>
 </head>
 <body>
 <div class="line"></div>
+
+<!-- 系統選択ボタン。未公開の系統は仮ボタンとして「準備中」と表示 -->
+<a class="route-link-button purple route12-out" style="top:35px;left:150px" href="#" onclick="event.preventDefault();alert('12系統のページは準備中です。');">▲12系統中山駅前方面</a>
+<a class="route-link-button purple route12-back" style="top:160px;left:15px" href="#" onclick="event.preventDefault();alert('12系統のページは準備中です。');">◀12系統白山高校方面</a>
+<a class="route-link-button yellow route82-88" style="top:85px;left:565px" href="https://angelsky0814.github.io/yokohama-bus-realtime-82/" onclick="if(!confirm('82系統のページを開きます。88系統のページは準備中です。')) event.preventDefault();">◀82・88系統神大寺入口方面</a>
+<a class="route-link-button yellow route82-hattan" style="top:85px;left:1080px" href="https://angelsky0814.github.io/yokohama-bus-realtime-82/">◀82系統八反橋方面</a>
+<a class="route-link-button green route295" style="top:310px;left:1285px" href="#" onclick="event.preventDefault();alert('295系統のページは準備中です。');">295系統新横浜駅前方面▶</a>
+
 <div class="info-panel">
   <div class="info-title">🚌 36系統</div>
   <div class="info-label">系統・行先ごとの表示条件を適用</div>
@@ -782,14 +803,15 @@ function updateBusPosition(bus){
 
         if(span>0){
           const current=projected.routeDistance;
-          let ratio=(current-start)/span;
 
-          // ひまわり団地前を通過した後も1を維持
-          ratio=Math.max(0,Math.min(1,ratio));
-
-          // 2100px：西菅田団地入口②
-          // 2280px：ひまわり団地前の少し手前
-          top=2100+(2280-2100)*ratio;
+          if(current<=end){
+            // 菅田町出発後からひまわり団地前までは専用区間に沿って表示
+            const ratio=Math.max(0,Math.min(1,(current-start)/span));
+            top=2100+(2280-2100)*ratio;
+          }else{
+            // ひまわり団地前を通過した後は固定せず、通常のGPS投影位置へ戻す
+            top=routeDistanceToTop(projected);
+          }
         }
       }
     }
