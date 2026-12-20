@@ -18,6 +18,12 @@ courses = [
     "direction": "up"
 },
 {
+    "courseId": "0001601486",
+    "route": "36系統",
+    "destination": "西菅田団地経由 緑車庫前行",
+    "direction": "up"
+},
+{
     "courseId": "0001600557",
     "route": "36系統",
     "destination": "菅田町経由 緑車庫前行",
