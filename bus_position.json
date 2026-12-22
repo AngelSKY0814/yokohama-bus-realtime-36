@@ -1,14 +1,122 @@
 {
-  "updated": "2026-12-22 15:57:29",
-  "count": 1,
+  "updated": "2026-12-22 21:22:59",
+  "count": 13,
   "buses": [
     {
-      "id": "1905",
-      "latitude": 35.5075315,
-      "longitude": 139.558999,
+      "id": "3472",
+      "latitude": 35.476842,
+      "longitude": 139.6311455,
       "route": "36系統",
-      "destination": "西菅田団地経由 緑車庫前行",
-      "courseId": "0001600237",
+      "destination": "菅田町経由 緑車庫前行",
+      "courseId": "0001600557",
+      "direction": "up"
+    },
+    {
+      "id": "3551",
+      "latitude": 35.494699,
+      "longitude": 139.606123,
+      "route": "36系統",
+      "destination": "菅田町経由 緑車庫前行",
+      "courseId": "0001600557",
+      "direction": "up"
+    },
+    {
+      "id": "2668",
+      "latitude": 35.5091385,
+      "longitude": 139.561701,
+      "route": "12系統",
+      "destination": "緑車庫前経由 西菅田団地行",
+      "courseId": "0001601079",
+      "direction": "nishisugeta"
+    },
+    {
+      "id": "1927",
+      "latitude": 35.4864525,
+      "longitude": 139.624528,
+      "route": "82系統",
+      "destination": "片倉町駅前経由 八反橋行",
+      "courseId": "0001600577",
+      "direction": "up"
+    },
+    {
+      "id": "3558",
+      "latitude": 35.4927965,
+      "longitude": 139.607381,
+      "route": "82系統",
+      "destination": "片倉町駅前経由 横浜駅西口行",
+      "courseId": "0001600012",
+      "direction": "yokohama"
+    },
+    {
+      "id": "3511",
+      "latitude": 35.4688995,
+      "longitude": 139.620306,
+      "route": "82系統",
+      "destination": "片倉町駅前経由 横浜駅西口行",
+      "courseId": "0001600012",
+      "direction": "yokohama"
+    },
+    {
+      "id": "1330",
+      "latitude": 35.471883,
+      "longitude": 139.62739499999998,
+      "route": "36系統",
+      "destination": "菅田町経由 横浜駅西口行",
+      "courseId": "0001600563",
+      "direction": "yokohama"
+    },
+    {
+      "id": "1306",
+      "latitude": 35.5007105,
+      "longitude": 139.589851,
+      "route": "326系統急行",
+      "destination": "西菅田団地経由 横浜駅西口行",
+      "courseId": "0001600340",
+      "direction": "yokohama"
+    },
+    {
+      "id": "3945",
+      "latitude": 35.501352,
+      "longitude": 139.58086550000002,
+      "route": "36系統",
+      "destination": "菅田町経由 東神奈川駅西口行",
+      "courseId": "0001600311",
+      "direction": "higashikanagawa"
+    },
+    {
+      "id": "1708",
+      "latitude": 35.4889515,
+      "longitude": 139.60861599999998,
+      "route": "36系統",
+      "destination": "菅田町経由 東神奈川駅西口行",
+      "courseId": "0001600311",
+      "direction": "higashikanagawa"
+    },
+    {
+      "id": "1709",
+      "latitude": 35.5016125,
+      "longitude": 139.575342,
+      "route": "36系統",
+      "destination": "西菅田団地経由 東神奈川駅西口行",
+      "courseId": "0001600016",
+      "direction": "higashikanagawa"
+    },
+    {
+      "id": "2724",
+      "latitude": 35.501810500000005,
+      "longitude": 139.5754185,
+      "route": "12系統",
+      "destination": "鴨居駅前行",
+      "courseId": "0001600498",
+      "direction": "up"
+    },
+    {
+      "id": "2667",
+      "latitude": 35.511821,
+      "longitude": 139.54299300000002,
+      "route": "12系統",
+      "destination": "中山駅前行",
+      "courseId": "0001601086",
       "direction": "up"
     }
   ]
