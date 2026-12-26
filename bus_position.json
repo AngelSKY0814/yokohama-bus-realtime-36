@@ -1,5 +1,87 @@
 {
-  "updated": "2026-12-26 18:19:06",
-  "count": 0,
-  "buses": []
+  "updated": "2026-12-26 22:09:47",
+  "count": 9,
+  "buses": [
+    {
+      "id": "3945",
+      "latitude": 35.467891,
+      "longitude": 139.621621,
+      "route": "36系統",
+      "destination": "西菅田団地経由 緑車庫前行",
+      "courseId": "0001600237",
+      "direction": "up"
+    },
+    {
+      "id": "3470",
+      "latitude": 35.493246,
+      "longitude": 139.607258,
+      "route": "36系統",
+      "destination": "西菅田団地経由 緑車庫前行",
+      "courseId": "0001600237",
+      "direction": "up"
+    },
+    {
+      "id": "1927",
+      "latitude": 35.509285500000004,
+      "longitude": 139.567686,
+      "route": "36系統",
+      "destination": "西菅田団地経由 緑車庫前行",
+      "courseId": "0001600237",
+      "direction": "up"
+    },
+    {
+      "id": "1937",
+      "latitude": 35.485291000000004,
+      "longitude": 139.6270295,
+      "route": "36系統",
+      "destination": "菅田町経由 緑車庫前行",
+      "courseId": "0001600557",
+      "direction": "up"
+    },
+    {
+      "id": "1824",
+      "latitude": 35.486540000000005,
+      "longitude": 139.625115,
+      "route": "36系統",
+      "destination": "菅田町経由 横浜駅西口行",
+      "courseId": "0001600563",
+      "direction": "yokohama"
+    },
+    {
+      "id": "1895",
+      "latitude": 35.5087855,
+      "longitude": 139.56788999999998,
+      "route": "36系統",
+      "destination": "西菅田団地経由 横浜駅西口行",
+      "courseId": "0001600224",
+      "direction": "yokohama"
+    },
+    {
+      "id": "1339",
+      "latitude": 35.4997165,
+      "longitude": 139.5966305,
+      "route": "36系統",
+      "destination": "西菅田団地経由 横浜駅西口行",
+      "courseId": "0001600224",
+      "direction": "yokohama"
+    },
+    {
+      "id": "2669",
+      "latitude": 35.509285500000004,
+      "longitude": 139.567686,
+      "route": "12系統",
+      "destination": "中山駅前行",
+      "courseId": "0001601086",
+      "direction": "up"
+    },
+    {
+      "id": "3537",
+      "latitude": 35.4798335,
+      "longitude": 139.6318775,
+      "route": "82系統",
+      "destination": "六角橋経由 神大寺入口行",
+      "courseId": "0001600475",
+      "direction": "up"
+    }
+  ]
 }
