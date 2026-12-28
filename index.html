@@ -616,10 +616,17 @@ function is36SugataRoute(bus){
     normalizeStopName(stop.name)
   );
 
-  // 菅田町とひまわり団地前の両方がある便を対象にする
-  return names.includes(normalizeStopName("菅田町")) &&
-         names.includes(normalizeStopName("ひまわり団地前"));
+ 
+// 36系統の菅田町経由を行き先名で判定
+function is36SugataRoute(bus){
+
+  const routeName = String(bus.route || "");
+  const destination = String(bus.destination || "");
+
+  return routeName.includes("36系統") &&
+         destination.includes("菅田町経由");
 }
+
 
 function getStopDistances(projected, targetName){
   if(!projected || !Array.isArray(projected.stops)) return [];
