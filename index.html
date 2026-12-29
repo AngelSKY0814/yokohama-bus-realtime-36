@@ -604,29 +604,25 @@ function normalizeStopName(name){
 }
 
 
-// 36系統の「菅田町経由」かどうかを、行先名ではなく
-// courseIdに対応する実際の停留所一覧から判定する。
-function is36SugataRoute(bus){
-  if(!String(bus.route || "").includes("36系統")) return false;
+// 36系統の「菅田町経由」かどうかを、courseIdに対応する
+// 実際の停留所一覧から判定する。
+function is36SugataRoute(bus) {
+  if (!String(bus.route || "").includes("36系統")) {
+    return false;
+  }
 
-  const route=routeStopsData[String(bus.courseId)];
-  if(!route || !Array.isArray(route.stops)) return false;
+  const route = routeStopsData[String(bus.courseId)];
 
-  const names=route.stops.map(stop=>
+  if (!route || !Array.isArray(route.stops)) {
+    return false;
+  }
+
+  const names = route.stops.map(stop =>
     normalizeStopName(stop.name)
   );
 
- 
-// 36系統の菅田町経由を行き先名で判定
-function is36SugataRoute(bus){
-
-  const routeName = String(bus.route || "");
-  const destination = String(bus.destination || "");
-
-  return routeName.includes("36系統") &&
-         destination.includes("菅田町経由");
+  return names.includes(normalizeStopName("菅田町"));
 }
-
 
 function getStopDistances(projected, targetName){
   if(!projected || !Array.isArray(projected.stops)) return [];
